@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero {
+        text-align: center;
+        padding: 4rem 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 4rem;
+    }
+
+    .about-hero h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 4rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+    }
+
+    .about-hero p {
+        color: var(--muted);
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    .info-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        border-radius: 4px;
+        text-align: center;
+        transition: border-color 0.3s;
+    }
+
+    .info-card:hover { border-color: var(--accent); }
+
+    .info-card .icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .info-card h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.3rem;
+        margin-bottom: 0.8rem;
+        color: var(--accent);
+    }
+
+    .info-card p {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-hero">
+    <h1>About Us</h1>
+    <p>We are a passionate team building the finest marketplace experience for our customers.</p>
+</div>
+
+<div class="cards">
+    <div class="info-card">
+        <div class="icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To connect buyers and sellers in a seamless, trustworthy, and elegant platform.</p>
+    </div>
+    <div class="info-card">
+        <div class="icon">👁️</div>
+        <h3>Our Vision</h3>
+        <p>To become the most trusted marketplace in the region by 2026.</p>
+    </div>
+    <div class="info-card">
+        <div class="icon">💎</div>
+        <h3>Our Values</h3>
+        <p>Quality, transparency, and customer satisfaction above everything else.</p>
+    </div>
+</div>
+{% endblock %}

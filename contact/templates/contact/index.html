@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block extra_css %}
+<style>
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+    }
+
+    .contact-info h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+
+    .contact-item span:first-child { font-size: 1.3rem; }
+
+    .form-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        border-radius: 4px;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    label {
+        display: block;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.95rem;
+        border-radius: 2px;
+        transition: border-color 0.3s;
+        outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--accent); }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    .btn {
+        width: 100%;
+        padding: 1rem;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn:hover {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-layout">
+    <div class="contact-info">
+        <h1>Contact Us</h1>
+        <p>Have a question or want to work together? We'd love to hear from you.</p>
+
+        <div class="contact-item">
+            <span>📍</span>
+            <span>Cairo, Egypt</span>
+        </div>
+        <div class="contact-item">
+            <span>📧</span>
+            <span>hello@marketplace.com</span>
+        </div>
+        <div class="contact-item">
+            <span>📞</span>
+            <span>+20 100 000 0000</span>
+        </div>
+    </div>
+
+    <div class="form-card">
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn">Send Message</button>
+    </div>
+</div>
+{% endblock %}
