@@ -1,0 +1,170 @@
+<!-- {% extends "base.html" %}
+
+{% block title %}Department - {{ department.name }}{% endblock %}
+
+{% block content %}
+  <style>
+    .dept-hero {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .dept-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(245, 158, 11, 0.16));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .dept-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dept-logo-fallback {
+      font-weight: 900;
+      color: var(--accent);
+      font-size: 1.6rem;
+    }
+
+    .dept-actions {
+      margin-top: var(--space-4);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+
+  <section class="section" aria-label="Department details">
+    <div class="section-head">
+      <div>
+        <h2>Department Details</h2>
+        <p class="lead-small">Information and summary for this department.</p>
+      </div>
+      <a class="btn" href="{% url 'departments.landing' %}">Back to Departments</a>
+    </div>
+
+    <div class="panel reveal" style="padding: var(--space-4) var(--space-3);">
+      <div class="dept-hero">
+        <div class="dept-logo" aria-hidden="true">
+          {% if department.logo %}
+            <img src="{{ department.logo_url }}" alt="{{ department.name }} logo" />
+          {% else %}
+            <span class="dept-logo-fallback">
+              {{ department.name|first|upper }}
+            </span>
+          {% endif %}
+        </div>
+
+        <div>
+          <h3 style="margin: 0 0 var(--space-1);">{{ department.name }}</h3>
+          <p class="lead-small" style="margin: 0;">
+            {% if department.about %}
+              {{ department.about }}
+            {% else %}
+              No description provided for this department yet.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <div class="profile-grid" style="margin-top: var(--space-4);">
+        <div class="kv">
+          <div class="kv-label">ID</div>
+          <div class="kv-value">{{ department.id }}</div>
+        </div>
+        <div class="kv">
+          <div class="kv-label">Created At</div>
+          <div class="kv-value">{{ department.created_at }}</div>
+        </div>
+        <div class="kv">
+          <div class="kv-label">Updated At</div>
+          <div class="kv-value">{{ department.updated_at }}</div>
+        </div>
+      </div>
+
+      <div class="dept-actions">
+        <a class="btn btn-primary" href="{% url 'departments.landing' %}">All Departments</a>
+        <a class="btn" href="{% url 'students.index' %}">Students</a>
+        <a class="btn" href="#">Create Department</a>
+        <a class="btn" href="#">Update Department</a>
+        <a class="btn" href="#" style="border-color:#e74c3c; color:#e74c3c;">Delete Department</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Students in this department">
+    <div class="section-head">
+      <h2>Students in this Department</h2>
+      <p class="lead-small">Current students connected to {{ department.name }}.</p>
+    </div>
+
+    <div class="panel" style="padding: var(--space-3);">
+      {% if department.students.all %}
+        <div class="table-wrap" role="region" aria-label="Department students list">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">ID</th>
+                <th>Name</th>
+                <th style="width: 140px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for std in department.students.all %}
+                <tr>
+                  <td>{{ std.id }}</td>
+                  <td>{{ std.name }}</td>
+                  <td>
+                    <a class="btn" href="{% url 'students.profile' std.id %}">Show</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="lead-small" style="margin: 0;">No students assigned to this department yet.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %} -->
+
+{% extends "base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="page-header" style="margin-bottom:3rem; border-left:3px solid var(--accent); padding-left:1.5rem;">
+    <h1 style="font-family:'Playfair Display',serif; font-size:3rem;">{{ category.name }}</h1>
+    <p style="color:var(--muted); margin-top:0.5rem; letter-spacing:1px;">ALL PRODUCTS IN THIS CATEGORY</p>
+</div>
+
+<div class="grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem;">
+    {% for product in products %}
+    <div class="card" style="background:var(--card); border:1px solid var(--border); border-radius:4px; overflow:hidden;">
+        <img src="{{ product.image_url }}" alt="{{ product.name }}" style="width:100%; height:220px; object-fit:cover;">
+        <div style="padding:1.5rem;">
+            <h2 style="font-family:'Playfair Display',serif; font-size:1.3rem;">{{ product.name }}</h2>
+            <div style="color:var(--accent); font-size:1.4rem; margin:0.8rem 0;">EGP {{ product.price }}</div>
+            <a href="{% url 'products.profile' product.id %}" 
+               style="display:inline-block; padding:0.7rem 1.8rem; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-size:0.85rem; letter-spacing:2px; text-transform:uppercase;">
+                Details
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color:var(--muted);">No products in this category yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

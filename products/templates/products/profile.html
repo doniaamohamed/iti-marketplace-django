@@ -125,7 +125,8 @@
 
 <div class="product-layout">
     <div class="product-image">
-        <img src="{% static 'products/images/' %}{{ product.image }}" alt="{{ product.name }}">
+        <!-- <img src="{% static 'products/images/' %}{{ product.image }}" alt="{{ product.name }}"> -->
+        <img src="{{ product.image_url }}" alt="{{ product.name }}">
     </div>
 
     <div class="product-info">
@@ -146,7 +147,13 @@
             </div>
         </div>
 
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:1.25rem;">
+            <a href="{% url 'products.update' product.id %}" class="btn" style="border-color:#3498db; color:#3498db; background:transparent;">Update</a>
+            <a href="{% url 'products.delete' product.id %}" class="btn" style="border-color:#e74c3c; color:#e74c3c; background:transparent;">Delete</a>
+            <a href="{% url 'products.create' %}" class="btn" style="border-color:#2ecc71; color:#2ecc71; background:transparent;">Create New</a>
+        </div>
         <a href="#" class="btn">Add to Cart</a>
     </div>
 </div>
 {% endblock %}
+

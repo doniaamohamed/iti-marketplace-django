@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Update {{ product.name }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-container { max-width: 700px; margin: 0 auto; }
+
+    .page-header {
+        margin-bottom: 3rem;
+        border-left: 3px solid var(--accent);
+        padding-left: 1.5rem;
+    }
+
+    .page-header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+    }
+
+    .form-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 2.5rem;
+        border-radius: 4px;
+    }
+
+    .form-group { margin-bottom: 1.5rem; }
+
+    label {
+        display: block;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.95rem;
+        border-radius: 2px;
+        transition: border-color 0.3s;
+        outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+    select option { background: var(--card); }
+    textarea { resize: vertical; min-height: 120px; }
+
+    .current-image {
+        margin-bottom: 1rem;
+    }
+
+    .current-image img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    .current-image p {
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn {
+        padding: 1rem 2.5rem;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn:hover {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--accent);
+    }
+
+    .btn-cancel {
+        padding: 1rem 2.5rem;
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        margin-left: 1rem;
+    }
+
+    .btn-cancel:hover { border-color: var(--muted); color: var(--text); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="page-header">
+        <h1>Update Product</h1>
+    </div>
+
+    <div class="form-card">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" name="name" value="{{ product.name }}">
+            </div>
+            <div class="form-group">
+                <label>Price (EGP)</label>
+                <input type="number" name="price" value="{{ product.price }}" step="0.01">
+            </div>
+            <div class="form-group">
+                <label>Stock</label>
+                <input type="number" name="stock" value="{{ product.stock }}">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description">{{ product.description }}</textarea>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category">
+                    <option value="">-- Select Category --</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if product.category == cat %}selected{% endif %}>
+                        {{ cat.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                {% if product.image %}
+                <div class="current-image">
+                    <p>Current Image</p>
+                    <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                </div>
+                {% endif %}
+                <label>New Image</label>
+                <input type="file" name="image" accept="image/*">
+            </div>
+            <div>
+                <button type="submit" class="btn">Update Product</button>
+                <a href="{% url 'products.index' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

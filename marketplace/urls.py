@@ -17,10 +17,15 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
-
+from django.conf import settings
+from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('products/', include('products.urls')),
     path('about/', include('about.urls')),
     path('contact/', include('contact.urls')),
-]
+    path('category/', include('category.urls')),
+    # path('api/products/', include('products.api.urls')),
+    # path('api/category/', include('category.api.urls')),
+    # path("api-auth/", include("rest_framework.urls"))
+]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
